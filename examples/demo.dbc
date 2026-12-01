@@ -1,0 +1,57 @@
+VERSION ""
+
+NS_ :
+
+BS_:
+
+BU_: MAIN DRIVE_L DRIVE_R IMU ARM_J1 ARM_J2 FTS BMS GRIPPER
+
+BO_ 160 Estop_Heartbeat: 8 MAIN
+ SG_ RollingCounter : 0|4@1+ (1,0) [0|15] "" ARM_J1
+ SG_ EstopState : 8|8@1+ (1,0) [0|1] "" ARM_J1
+
+BO_ 257 DriveL_Status: 8 DRIVE_L
+ SG_ RollingCounter : 0|4@1+ (1,0) [0|15] "" MAIN
+ SG_ WheelSpeed : 16|16@1- (0.1,0) [-3276.8|3276.7] "rpm" MAIN
+ SG_ MotorCurrent : 32|16@1- (0.01,0) [-327.68|327.67] "A" MAIN
+ SG_ MotorTemp : 48|8@1+ (1,-40) [-40|215] "degC" MAIN
+
+BO_ 258 DriveR_Status: 8 DRIVE_R
+ SG_ RollingCounter : 0|4@1+ (1,0) [0|15] "" MAIN
+ SG_ WheelSpeed : 16|16@1- (0.1,0) [-3276.8|3276.7] "rpm" MAIN
+ SG_ MotorCurrent : 32|16@1- (0.01,0) [-327.68|327.67] "A" MAIN
+ SG_ MotorTemp : 48|8@1+ (1,-40) [-40|215] "degC" MAIN
+
+BO_ 513 IMU_Accel: 8 IMU
+ SG_ AccelX : 0|16@1- (0.001,0) [-32.768|32.767] "g" MAIN
+ SG_ AccelY : 16|16@1- (0.001,0) [-32.768|32.767] "g" MAIN
+ SG_ AccelZ : 32|16@1- (0.001,0) [-32.768|32.767] "g" MAIN
+ SG_ Seq : 56|8@1+ (1,0) [0|255] "" MAIN
+
+BO_ 784 ArmJ1_Status: 8 ARM_J1
+ SG_ RollingCounter : 0|4@1+ (1,0) [0|15] "" MAIN
+ SG_ Position : 8|16@1- (0.01,0) [-327.68|327.67] "deg" MAIN
+ SG_ Torque : 24|16@1- (0.01,0) [-327.68|327.67] "Nm" MAIN
+
+BO_ 785 ArmJ2_Status: 8 ARM_J2
+ SG_ RollingCounter : 0|4@1+ (1,0) [0|15] "" MAIN
+ SG_ Position : 8|16@1- (0.01,0) [-327.68|327.67] "deg" MAIN
+ SG_ Torque : 24|16@1- (0.01,0) [-327.68|327.67] "Nm" MAIN
+
+BO_ 896 Tool_Force: 8 FTS
+ SG_ Fz : 0|16@1- (0.1,0) [-3276.8|3276.7] "N" MAIN
+ SG_ AliveCounter : 56|4@1+ (1,0) [0|15] "" MAIN
+
+BO_ 1024 BMS_Pack: 8 BMS
+ SG_ RollingCounter : 0|4@1+ (1,0) [0|15] "" MAIN
+ SG_ PackVoltage : 8|16@1+ (0.01,0) [0|655.35] "V" MAIN
+ SG_ PackCurrent : 24|16@1- (0.1,0) [-3276.8|3276.7] "A" MAIN
+ SG_ CellTempMax : 47|8@0- (1,0) [-128|127] "degC" MAIN
+ SG_ SoC : 48|8@1+ (0.5,0) [0|100] "%" MAIN
+
+BO_ 1104 Gripper_Status: 8 GRIPPER
+ SG_ Position : 0|8@1+ (1,0) [0|100] "%" MAIN
+ SG_ Force : 8|16@1+ (0.1,0) [0|6553.5] "N" MAIN
+
+BO_ 1536 Debug_Event: 8 MAIN
+ SG_ Code : 0|16@1+ (1,0) [0|65535] "" ARM_J1

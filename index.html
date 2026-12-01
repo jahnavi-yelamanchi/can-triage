@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>can-triage: find which CAN node misbehaved, and why</title>
+<meta name="description" content="Drop a candump log. See which CAN streams dropped, stalled, rebooted or went stale, and whether to blame the sender or the logger. Runs in your browser.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>can-triage</h1>
+  <p>Drop a <code>candump -l</code> log and see which CAN streams dropped frames, stalled, rebooted or went stale. The rolling counter shows whether the sender or the logger is at fault. Everything runs in your browser and the log is never uploaded.</p>
+</header>
+
+<section id="inputs" aria-label="Inputs">
+  <label class="drop" id="drop">
+    <input type="file" id="logFile" accept=".log,.txt,.candump">
+    <strong>Drop a candump log</strong> <span>or click to choose</span>
+  </label>
+  <div class="opts">
+    <label>DBC (optional) <input type="file" id="dbcFile" accept=".dbc"></label>
+    <label>Bitrate
+      <select id="bitrate">
+        <option value="125000">125 kbit/s</option>
+        <option value="250000">250 kbit/s</option>
+        <option value="500000" selected>500 kbit/s</option>
+        <option value="1000000">1 Mbit/s</option>
+      </select>
+    </label>
+    <button id="demo" type="button">Load demo capture</button>
+  </div>
+  <p id="status" role="status"></p>
+</section>
+
+<section id="summary" class="cards" hidden></section>
+
+<section id="detail" hidden>
+  <div class="detail-head">
+    <h2 id="detailTitle"></h2>
+    <button id="fullRange" type="button" hidden>Show whole log</button>
+  </div>
+  <p id="detailSub" class="muted"></p>
+  <canvas id="plot" aria-label="Inter-arrival time plot"></canvas>
+  <div id="sigRow" hidden>
+    <label>Signal <select id="sigPick"></select></label>
+  </div>
+  <canvas id="sigPlot" aria-label="Decoded signal plot" hidden></canvas>
+</section>
+
+<section id="findings" hidden>
+  <div class="detail-head">
+    <h2>Findings</h2>
+    <button id="copy" type="button">Copy as Markdown</button>
+  </div>
+  <div class="scroll"><table><thead><tr><th>Time</th><th>What</th><th>Stream</th><th>Why</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="streams" hidden>
+  <h2>Streams</h2>
+  <div class="scroll"><table><thead><tr><th>Stream</th><th>Name</th><th class="num">Frames</th><th class="num">Period</th><th class="num">Jitter p99</th><th>Counter</th><th class="num">Issues</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="howto">
+  <h2>Reading the verdicts</h2>
+  <table class="legend">
+    <tr><th>Timing</th><th>Rolling counter</th><th>Verdict</th></tr>
+    <tr><td>gap</td><td>skips by the number of missing frames</td><td><b>Frames lost</b>: sender sent them, the log never got them (logger overrun, TX queue drop)</td></tr>
+    <tr><td>gap</td><td>+1</td><td><b>Sender stalled</b>: nothing was sent (task overrun, blocking call)</td></tr>
+    <tr><td>gap</td><td>restarts at 0</td><td><b>Node reboot</b> (brown-out, watchdog)</td></tr>
+    <tr><td>normal</td><td>repeats</td><td><b>Stale data</b>: TX timer alive, application frozen</td></tr>
+    <tr><td>gap</td><td>none found</td><td><b>Gap</b>: cannot tell which side failed</td></tr>
+  </table>
+  <p class="muted">Counters come from DBC signals named like <code>*Counter</code>/<code>*Cnt</code>/<code>Alive*</code>/<code>Seq</code>, or are auto-detected as a byte or nibble that steps +1. Capture with <code>candump -l can0</code>.</p>
+</section>
+
+<footer id="evalFooter"></footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

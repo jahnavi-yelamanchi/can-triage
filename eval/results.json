@@ -1,0 +1,81 @@
+{
+  "scenarios": {
+    "fault": 300,
+    "clean": 100,
+    "injected_faults": 2765
+  },
+  "detection_recall": 0.996745027124774,
+  "precision": 0.9989126495106923,
+  "cause_accuracy": 0.9854280510018215,
+  "clean_false_alarms_per_min": 0,
+  "decode_agreement": 1,
+  "decode_vectors": 1500,
+  "per_type": {
+    "reboot": {
+      "n": 381,
+      "recall": 100,
+      "exact_type": 95.8
+    },
+    "stale_counter": {
+      "n": 353,
+      "recall": 99.72,
+      "exact_type": 99.72
+    },
+    "error_burst": {
+      "n": 299,
+      "recall": 100,
+      "exact_type": 100
+    },
+    "gap": {
+      "n": 627,
+      "recall": 99.36,
+      "exact_type": 99.36
+    },
+    "sender_stall": {
+      "n": 377,
+      "recall": 98.94,
+      "exact_type": 98.94
+    },
+    "jitter": {
+      "n": 166,
+      "recall": 100,
+      "exact_type": 100
+    },
+    "frames_lost": {
+      "n": 344,
+      "recall": 100,
+      "exact_type": 100
+    },
+    "stopped": {
+      "n": 218,
+      "recall": 100,
+      "exact_type": 100
+    }
+  },
+  "confusion": {
+    "reboot": {
+      "reboot": 365,
+      "sender_stall": 10,
+      "frames_lost": 6
+    },
+    "gap": {
+      "gap": 623
+    },
+    "sender_stall": {
+      "sender_stall": 373
+    },
+    "frames_lost": {
+      "frames_lost": 344
+    }
+  },
+  "false_positive_types": {
+    "sender_stall": 1,
+    "gap": 2
+  },
+  "throughput": {
+    "frames": 1000000,
+    "parse_ms": 1014,
+    "triage_ms": 795
+  },
+  "node": "v22.13.1"
+}

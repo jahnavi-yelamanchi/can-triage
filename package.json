@@ -1,0 +1,11 @@
+{
+    "name": "can-triage",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "test": "node --test",
+        "eval": "node eval/run.js",
+        "demo": "node eval/make-demo.js",
+        "serve": "python3 -m http.server 8000"
+    }
+}
