@@ -2,7 +2,9 @@
 
 Drop a `candump` log and find out **which CAN node misbehaved and whether the sender or the logger is to blame**. It runs in the browser, so logs stay on your machine.
 
-**Live:** `https://<you>.github.io/can-triage/` · click *Load demo capture* to try it with no hardware.
+**Try it: https://jahnavi-yelamanchi.github.io/can-triage/**: click **Open** on an example. To try the upload, download [demo.log](examples/demo.log) + [demo.dbc](examples/demo.dbc) (robot arm, 8 faults) or [healthy.log](examples/healthy.log) and drop them on the page.
+
+![can-triage demo](docs/demo.gif)
 
 ## The problem
 

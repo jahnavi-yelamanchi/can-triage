@@ -88,3 +88,7 @@ BO_ 1104 Gripper_Status: 8 GRIPPER
 BO_ 1536 Debug_Event: 8 MAIN
  SG_ Code : 0|16@1+ (1,0) [0|65535] "" ARM_J1
 `);
+
+// Same robot, nothing wrong: shows what a clean result looks like.
+const healthy = genLog({ duration: 20, streams: streams.map(s => ({ ...s, faults: [], sigma: s.period ? Math.min(s.sigma, 0.02) : undefined })) }, 43);
+writeFileSync(new URL('../examples/healthy.log', import.meta.url), healthy.text);
